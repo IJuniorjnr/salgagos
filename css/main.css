@@ -75,7 +75,6 @@ body {
   line-height: 1.5;
   min-height: 100vh;
   display: flex;
-  overflow: hidden;
 }
 
 button, input, select, textarea {
