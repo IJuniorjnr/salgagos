@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SalgadoPDV — Sistema completo de ponto de venda para loja de salgados. Controle suas vendas, produtos e relatórios.">
+  <title>SalgadoPDV — Ponto de Venda</title>
+
+  <!-- Favicon emoji inline -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥟</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pdv.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/reports.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════
+       BOTÃO HAMBÚRGUER (mobile)
+  ══════════════════════════════════════════════════ -->
+  <button class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menu">☰</button>
+
+  <!-- ══════════════════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════════════════ -->
+  <nav class="sidebar" id="sidebar" aria-label="Navegação principal">
+    <div class="sidebar-logo">
+      <span class="logo-icon">🥟</span>
+      <div class="logo-text">
+        <span class="logo-title">SalgadoPDV</span>
+        <span class="logo-sub">Ponto de Venda</span>
+      </div>
+    </div>
+
+    <ul class="nav-links" id="nav-links">
+      <li>
+        <a href="#pdv" class="nav-link active" data-page="pdv" id="nav-pdv">
+          <span class="nav-icon">🛒</span>
+          <span class="nav-label">PDV</span>
+        </a>
+      </li>
+      <li>
+        <a href="#produtos" class="nav-link" data-page="produtos" id="nav-produtos">
+          <span class="nav-icon">📦</span>
+          <span class="nav-label">Produtos</span>
+        </a>
+      </li>
+      <li>
+        <a href="#relatorios" class="nav-link" data-page="relatorios" id="nav-relatorios">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Relatórios</span>
+        </a>
+      </li>
+      <li>
+        <a href="#historico" class="nav-link" data-page="historico" id="nav-historico">
+          <span class="nav-icon">🗂️</span>
+          <span class="nav-label">Histórico</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="clock-display">
+        <div class="current-time" id="current-time">--:--</div>
+        <div class="current-date" id="current-date">---</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════
+       CONTEÚDO PRINCIPAL
+  ══════════════════════════════════════════════════ -->
+  <main class="main-content" id="main-content">
+
+    <!-- ──────────────────────────────────────────
+         PÁGINA: PDV
+    ────────────────────────────────────────── -->
+    <section class="page" id="page-pdv" aria-label="Ponto de Venda">
+      <div class="pdv-layout">
+
+        <!-- Esquerda: Produtos -->
+        <div class="pdv-products-panel">
+          <div class="pdv-panel-header">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="search" id="pdv-search" class="search-input"
+                     placeholder="Buscar produto..." autocomplete="off" aria-label="Buscar produto">
+            </div>
+          </div>
+
+          <div class="category-filters" id="pdv-categories" role="tablist" aria-label="Filtrar por categoria">
+            <!-- Gerado por pdv.js -->
+          </div>
+
+          <div class="products-grid" id="pdv-products" aria-label="Grade de produtos">
+            <!-- Gerado por pdv.js -->
+          </div>
+        </div>
+
+        <!-- Direita: Carrinho -->
+        <div class="pdv-cart-panel" aria-label="Carrinho de compras">
+          <div class="cart-header">
+            <h1 class="cart-title">
+              Carrinho
+              <span class="cart-badge" id="cart-count" aria-label="itens no carrinho">0</span>
+            </h1>
+            <button class="cart-clear-btn" id="cart-clear-btn" onclick="PDV.clearCart()" aria-label="Limpar carrinho">
+              🗑️ Limpar
+            </button>
+          </div>
+
+          <div class="cart-items" id="cart-items" aria-label="Itens do carrinho">
+            <div class="cart-empty">
+              <div class="cart-empty-icon">🛒</div>
+              <div class="cart-empty-text">Carrinho vazio</div>
+              <div class="cart-empty-sub">Toque nos produtos para adicionar</div>
+            </div>
+          </div>
+
+          <div class="cart-footer">
+            <div class="cart-total-row">
+              <span class="cart-total-label">Total</span>
+              <span class="cart-total-value" id="cart-total">R$ 0,00</span>
+            </div>
+            <button class="btn btn-checkout" id="cart-checkout-btn"
+                    onclick="PDV.openCheckout()" disabled aria-label="Finalizar venda">
+              Finalizar Venda →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────
+         PÁGINA: PRODUTOS
+    ────────────────────────────────────────── -->
+    <section class="page hidden" id="page-produtos" aria-label="Gestão de Produtos">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Produtos</h1>
+          <p class="page-subtitle">Gerencie os produtos disponíveis para venda</p>
+        </div>
+        <button class="btn btn-primary" id="add-product-btn" onclick="Products.openForm()">
+          + Novo Produto
+        </button>
+      </div>
+
+      <div class="products-container" id="products-list" aria-label="Lista de produtos">
+        <!-- Gerado por products.js -->
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────
+         PÁGINA: RELATÓRIOS
+    ────────────────────────────────────────── -->
+    <section class="page hidden" id="page-relatorios" aria-label="Relatórios">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Relatórios</h1>
+          <p class="page-subtitle">Análise de vendas e desempenho</p>
+        </div>
+        <div class="report-filters" role="group" aria-label="Filtrar período">
+          <button class="report-filter-btn" data-period="hoje"   id="filter-hoje">Hoje</button>
+          <button class="report-filter-btn" data-period="ontem"  id="filter-ontem">Ontem</button>
+          <button class="report-filter-btn" data-period="semana" id="filter-semana">7 dias</button>
+          <button class="report-filter-btn" data-period="mes"    id="filter-mes">Este mês</button>
+        </div>
+      </div>
+
+      <!-- Cards de Resumo -->
+      <div class="summary-cards" aria-label="Resumo do período">
+        <div class="summary-card" id="card-revenue">
+          <div class="summary-card-icon">💰</div>
+          <div class="summary-card-content">
+            <div class="summary-card-label">Faturamento</div>
+            <div class="summary-card-value" id="report-total-revenue">R$ 0,00</div>
+          </div>
+        </div>
+        <div class="summary-card" id="card-sales">
+          <div class="summary-card-icon">🛒</div>
+          <div class="summary-card-content">
+            <div class="summary-card-label">Vendas</div>
+            <div class="summary-card-value" id="report-total-sales">0</div>
+          </div>
+        </div>
+        <div class="summary-card" id="card-avg">
+          <div class="summary-card-icon">📈</div>
+          <div class="summary-card-content">
+            <div class="summary-card-label">Ticket Médio</div>
+            <div class="summary-card-value" id="report-avg-ticket">R$ 0,00</div>
+          </div>
+        </div>
+        <div class="summary-card" id="card-top">
+          <div class="summary-card-icon">⭐</div>
+          <div class="summary-card-content">
+            <div class="summary-card-label">Mais Vendido</div>
+            <div class="summary-card-value small" id="report-top-product">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráficos -->
+      <div class="charts-grid">
+        <div class="chart-card" id="chart-payment-card">
+          <h2 class="chart-title">Pagamentos</h2>
+          <div class="chart-donut-wrapper">
+            <canvas id="payment-chart" width="220" height="220" aria-label="Gráfico de pagamentos"></canvas>
+            <div class="payment-legend" id="payment-legend" aria-label="Legenda de pagamentos"></div>
+          </div>
+        </div>
+
+        <div class="chart-card" id="chart-products-card">
+          <h2 class="chart-title">Top 5 Produtos</h2>
+          <canvas id="products-chart" width="400" height="200" aria-label="Gráfico top produtos"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────
+         PÁGINA: HISTÓRICO
+    ────────────────────────────────────────── -->
+    <section class="page hidden" id="page-historico" aria-label="Histórico de Vendas">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Histórico</h1>
+          <p class="page-subtitle">Todas as vendas realizadas</p>
+        </div>
+        <div class="history-filters">
+          <select class="filter-select" id="history-filter-date" aria-label="Filtrar por data">
+            <option value="todos">Todas as datas</option>
+            <option value="hoje">Hoje</option>
+            <option value="ontem">Ontem</option>
+            <option value="semana">Últimos 7 dias</option>
+          </select>
+          <select class="filter-select" id="history-filter-payment" aria-label="Filtrar por pagamento">
+            <option value="Todos">Todos os pagamentos</option>
+            <option value="PIX">PIX</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Débito">Débito</option>
+            <option value="Crédito">Crédito</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="history-list" id="history-list" aria-label="Lista de vendas">
+        <!-- Gerado por history.js -->
+      </div>
+    </section>
+
+  </main><!-- /main-content -->
+
+  <!-- ══════════════════════════════════════════════════
+       MODAIS
+  ══════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true">
+
+    <!-- ── Modal: Checkout ── -->
+    <div class="modal hidden" id="modal-checkout" aria-labelledby="checkout-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="checkout-modal-title">Finalizar Venda</h2>
+        <button class="modal-close-btn" onclick="App.modal.hide()" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <!-- Itens do pedido -->
+        <div class="checkout-items" id="checkout-summary" aria-label="Itens do pedido">
+          <!-- Gerado por pdv.js -->
+        </div>
+
+        <!-- Total -->
+        <div class="checkout-total-row">
+          <span class="checkout-label">Total</span>
+          <span class="checkout-value accent" id="checkout-total">R$ 0,00</span>
+        </div>
+
+        <!-- Forma de pagamento -->
+        <div class="checkout-section-title">Forma de Pagamento</div>
+        <div class="payment-methods-grid" role="group" aria-label="Forma de pagamento">
+          <button class="payment-method-btn" data-method="PIX"     id="pay-pix"    onclick="PDV.selectPayment('PIX')">
+            <span class="pay-icon">💠</span><span>PIX</span>
+          </button>
+          <button class="payment-method-btn" data-method="Dinheiro" id="pay-cash"  onclick="PDV.selectPayment('Dinheiro')">
+            <span class="pay-icon">💵</span><span>Dinheiro</span>
+          </button>
+          <button class="payment-method-btn" data-method="Débito"  id="pay-debit"  onclick="PDV.selectPayment('Débito')">
+            <span class="pay-icon">💳</span><span>Débito</span>
+          </button>
+          <button class="payment-method-btn" data-method="Crédito" id="pay-credit" onclick="PDV.selectPayment('Crédito')">
+            <span class="pay-icon">💳</span><span>Crédito</span>
+          </button>
+        </div>
+
+        <!-- Valor em dinheiro -->
+        <div id="checkout-cash-row" class="checkout-cash-row" style="display:none">
+          <label class="checkout-label" for="checkout-amount-paid">Valor recebido</label>
+          <div class="amount-input-wrapper">
+            <span class="amount-prefix">R$</span>
+            <input type="number" class="amount-input" id="checkout-amount-paid"
+                   placeholder="0,00" min="0" step="0.01"
+                   oninput="PDV.updateChange()" aria-label="Valor recebido em dinheiro">
+          </div>
+        </div>
+
+        <!-- Troco -->
+        <div id="checkout-change-row" class="checkout-change-row" style="display:none">
+          <span class="checkout-label">Troco</span>
+          <span class="checkout-value positive" id="checkout-change">R$ 0,00</span>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="App.modal.hide()">Cancelar</button>
+        <button class="btn btn-primary btn-large" id="checkout-confirm-btn" onclick="PDV.finalizeSale()">
+          ✓ Confirmar Venda
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Modal: Venda Concluída ── -->
+    <div class="modal modal-success hidden" id="modal-sale-success" aria-labelledby="success-title">
+      <div class="success-animation" aria-hidden="true">✓</div>
+      <h2 class="success-title" id="success-title">Venda Concluída!</h2>
+      <div class="success-details">
+        <div class="success-row">
+          <span>Total pago</span>
+          <strong id="success-total">R$ 0,00</strong>
+        </div>
+        <div class="success-row">
+          <span>Pagamento</span>
+          <strong id="success-payment">—</strong>
+        </div>
+        <div class="success-row" id="success-change-row" style="display:none">
+          <span>Troco</span>
+          <strong class="text-success" id="success-change">R$ 0,00</strong>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-large" id="success-new-sale-btn">
+        + Nova Venda
+      </button>
+    </div>
+
+    <!-- ── Modal: Formulário de Produto ── -->
+    <div class="modal hidden" id="modal-product" aria-labelledby="product-form-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="product-form-title">Novo Produto</h2>
+        <button class="modal-close-btn" onclick="App.modal.hide()" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="product-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="product-name">Nome do Produto</label>
+            <input type="text" class="form-input" id="product-name"
+                   placeholder="Ex: Coxinha de Frango" maxlength="60" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="product-price">Preço (R$)</label>
+              <input type="number" class="form-input" id="product-price"
+                     placeholder="0,00" min="0.01" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="product-category">Categoria</label>
+              <select class="form-input" id="product-category">
+                <option value="Fritos">Fritos</option>
+                <option value="Assados">Assados</option>
+                <option value="Bebidas">Bebidas</option>
+                <option value="Doces">Doces</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Ícone</label>
+            <div class="emoji-picker" id="emoji-picker" role="group" aria-label="Selecionar ícone">
+              <!-- Gerado por products.js -->
+            </div>
+          </div>
+
+          <div class="modal-footer modal-footer-inline">
+            <button type="button" class="btn btn-ghost" onclick="App.modal.hide()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar Produto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── Modal: Detalhe da Venda ── -->
+    <div class="modal hidden" id="modal-sale-detail" aria-labelledby="sale-detail-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="sale-detail-title">Detalhes da Venda</h2>
+        <button class="modal-close-btn" onclick="App.modal.hide()" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <div class="detail-meta">
+          <div class="detail-meta-row">
+            <span class="detail-label">Data</span>
+            <span id="detail-date">—</span>
+          </div>
+          <div class="detail-meta-row">
+            <span class="detail-label">Pagamento</span>
+            <span id="detail-payment">—</span>
+          </div>
+        </div>
+
+        <div class="detail-section-title">Itens</div>
+        <div class="detail-items" id="detail-items" aria-label="Itens da venda">
+          <!-- Gerado por history.js -->
+        </div>
+
+        <div class="detail-total-row">
+          <span class="detail-label">Total</span>
+          <span class="detail-total accent" id="detail-total">R$ 0,00</span>
+        </div>
+
+        <div class="detail-change-row" id="detail-change-row" style="display:none">
+          <span class="detail-label">Troco</span>
+          <span class="detail-change" id="detail-change">R$ 0,00</span>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="App.modal.hide()">Fechar</button>
+        <button class="btn btn-danger" id="detail-cancel-btn">Cancelar Venda</button>
+      </div>
+    </div>
+
+    <!-- ── Modal: Confirmação ── -->
+    <div class="modal modal-confirm hidden" id="modal-confirm" role="alertdialog" aria-modal="true">
+      <div class="confirm-icon" aria-hidden="true">⚠️</div>
+      <h3 class="confirm-title" id="confirm-title">Confirmar</h3>
+      <p class="confirm-message" id="confirm-message"></p>
+      <div class="confirm-buttons">
+        <button class="btn btn-ghost"   id="confirm-cancel-btn">Cancelar</button>
+        <button class="btn btn-danger"  id="confirm-ok-btn">Confirmar</button>
+      </div>
+    </div>
+
+  </div><!-- /modal-overlay -->
+
+  <!-- ══════════════════════════════════════════════════
+       TOASTS
+  ══════════════════════════════════════════════════ -->
+  <div class="toast-container" id="toast-container" role="log" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ══════════════════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════════════════ -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pdv.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/history.js"></script>
+
+</body>
+</html>

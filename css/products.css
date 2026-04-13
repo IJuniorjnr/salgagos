@@ -1,0 +1,150 @@
+/* =====================================================
+   Products — Estilos de gestão de produtos
+   ===================================================== */
+
+/* ─── Container ─── */
+.products-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ─── Grupos por Categoria ─── */
+.products-group {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.products-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.products-group-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.products-group-count {
+  font-size: 12px;
+  color: var(--text-subtle);
+}
+
+.products-group-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Linha de Produto ─── */
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--tx);
+}
+
+.product-row:last-child { border-bottom: none; }
+.product-row:hover { background: var(--bg-card-2); }
+
+.product-row.inactive {
+  opacity: 0.45;
+}
+
+.product-row-emoji {
+  font-size: 26px;
+  flex-shrink: 0;
+  width: 36px;
+  text-align: center;
+}
+
+.product-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-row-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.product-row-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-light);
+}
+
+.product-row-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ─── Emoji Picker ─── */
+.emoji-picker {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border-md);
+  border-radius: var(--r);
+  padding: 10px;
+  max-height: 130px;
+  overflow-y: auto;
+}
+
+.emoji-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--r-sm);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 2px solid transparent;
+  transition: all var(--tx);
+  cursor: pointer;
+}
+
+.emoji-btn:hover {
+  background: var(--bg-hover);
+}
+
+.emoji-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  transform: scale(1.15);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+  .emoji-picker {
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .product-row {
+    gap: 10px;
+    padding: 12px 14px;
+  }
+}
